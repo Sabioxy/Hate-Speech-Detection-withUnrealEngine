@@ -1,0 +1,12 @@
+backend/venv/
+backend/__pycache__/
+backend/ffmpeg.exe
+backend/ffprobe.exe
+*.db
+backend/model_checkpoints/
+backend/active_session.txt
+backend/ai_model.txt
+backend/ebeveyn_sifre.txt
+backend/arayuz/node_modules/
+backend/arayuz/dist-paket/
+.DS_Store
