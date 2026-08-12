@@ -9,7 +9,16 @@ Bu proje, gerçek zamanlı nefret söylemi tespiti yapabilen, duygu analizi ile 
 - **Ultra Hızlı Ses Tanıma**: `faster_whisper` teknolojisi sayesinde sesi çok düşük gecikmeyle metne dönüştürür.
 - **Gerçekçi Ses Sentezi**: ElevenLabs entegrasyonu ile Paşa'nın yüksek kaliteli ve doğal bir sese sahip olmasını sağlar.
 - **Akıllı Hafıza Sistemi**: Yerel SQLite veritabanı sayesinde geçmiş konuşmaları ve kullanıcı oturumlarını hatırlar.
-- **Unreal Engine / Electron UI Entegrasyonu**: OSC (Open Sound Control) üzerinden 3D avatarlarla haberleşebilir ve özel geliştirilmiş arayüze sahiptir.
+- **Özel Arayüz Deneyimi**: Electron ve CustomTkinter tabanlı modern bir kullanıcı arayüzü ile sistem kolayca kontrol edilir.
+
+## 🎮 Unreal Engine Entegrasyonu (3D Avatar & Animasyon)
+
+Projenin en can alıcı noktalarından biri, Python arka planında işlenen karmaşık yapay zeka verilerinin **Unreal Engine** içerisinde hayat bulmasıdır. 
+
+- **Gerçek Zamanlı İletişim (OSC):** Python arka ucu ile Unreal Engine arasındaki tüm veri akışı, yerel ağ üzerinden çok düşük gecikmeli **OSC (Open Sound Control)** protokolü ile sağlanır. 
+- **Dinamik Yüz ve Duygu Animasyonları:** Yapay zeka asistanı "Paşa"nın analiz ettiği duygu durumu (Şefkatli, Eğlenceli, Uyarıcı vb.) ve risk seviyesi anında oyun motoruna aktarılır. 3D avatar bu parametrelere göre yüz ifadelerini (blendshapes) ve vücut dilini anında değiştirir.
+- **Canlı Ses ve Dudak Senkronizasyonu (Lip-Sync):** Sentezlenen yüksek kaliteli konuşma sesi, Unreal Engine içindeki avatarın dudak hareketleriyle eşzamanlı çalışacak şekilde tasarlanmıştır. Bu sayede karşılıklı gerçek bir diyalog hissi yaratılır.
+- **İnteraktif Deneyim:** Kullanıcının nefret söylemi kullanması veya riskli kelimeler sarf etmesi durumunda, avatarın rengi, ışıklandırması ve tavrı dramatik bir şekilde tepki verir.
 
 ## 📸 Ekran Görüntüleri (Screenshots)
 
@@ -56,9 +65,10 @@ Projeden ve arayüzden bazı görseller:
 2. Gerekli kütüphaneleri yükleyin.
 3. API anahtarlarınızı (GROQ, ELEVENLABS, GEMINI) çevresel değişkenler (environment variables) olarak sisteme tanıtın.
 4. Çekirdek sistemi başlatmak için `backend/main.py` veya `backend/sunum.py` dosyasını çalıştırın.
+5. (Opsiyonel) Unreal Engine projesini açarak OSC portunun dinlendiğinden emin olun (Varsayılan Port: 9000).
 
 ## 🛠 Kullanılan Teknolojiler
-- Python, PyTorch, Transformers (HuggingFace)
-- Faster Whisper, ElevenLabs, Groq / Gemini
-- PythonOSC, SoundDevice
-- CustomTkinter / Electron
+- **Yapay Zeka:** Python, PyTorch, Transformers (HuggingFace)
+- **Modeller:** Faster Whisper, ElevenLabs, Groq / Gemini, Bert
+- **Oyun Motoru & İletişim:** Unreal Engine 5 (OSC Protocol), PythonOSC
+- **Arayüz:** Electron, React, CustomTkinter
