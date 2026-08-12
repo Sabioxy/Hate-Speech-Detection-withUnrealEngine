@@ -1,8 +1,45 @@
 # Paşa - AI Voice Assistant & Hate Speech Detection 🎙️🤖
 
+*(Türkçe açıklamalar aşağıdadır / Scroll down for Turkish description)*
+
+This project includes the backend and interface for an advanced AI voice assistant (**Paşa**) capable of real-time hate speech detection and dynamic tone adaptation based on the user's emotional state.
+
+## 🌟 Features
+
+- **Hate Speech Detection**: Instantly detects harmful and offensive language using a fine-tuned Turkish BERT model (`dbmdz/bert-base-turkish-cased`).
+- **Dynamic Emotion & Risk Analysis**: Analyzes the user's emotional state to dynamically switch between the roles of a "fun friend" and a "protective mentor".
+- **Ultra-Fast Voice Recognition**: Converts speech to text with very low latency using `faster_whisper` technology.
+- **Realistic Voice Synthesis**: Ensures a high-quality, expressive, and natural voice for Paşa with ElevenLabs integration.
+- **Smart Memory System**: Remembers past conversations and user sessions using a local SQLite database.
+- **Custom UI Experience**: Easily controlled via a modern user interface built with Electron and CustomTkinter.
+
+## 🎮 Unreal Engine Integration (3D Avatar & Animation)
+
+One of the most striking features of the project is that the complex AI data processed in the Python backend comes to life within **Unreal Engine**.
+
+- **Real-Time Communication (OSC):** All data flow between the Python backend and Unreal Engine is handled via the **OSC (Open Sound Control)** protocol over the local network with near-zero latency.
+- **Dynamic Facial and Emotion Animations:** The emotional state (Compassionate, Entertaining, Warning, etc.) and risk level analyzed by the AI assistant are instantly transferred to the game engine. The 3D avatar dynamically alters its facial expressions (blendshapes) and body language based on these parameters.
+- **Live Voice and Lip-Sync:** The synthesized high-quality speech is designed to work perfectly in sync with the avatar's lip movements in Unreal Engine, creating a highly realistic conversational experience.
+- **Interactive Experience:** In the event of the user using hate speech or risky words, the avatar's lighting, color, and overall demeanor react dramatically.
+
+## 🚀 Setup (EN)
+
+1. Clone the repository to your computer:
+   ```bash
+   git clone https://github.com/Sabioxy/Hate-Speech-Detection-withUnrealEngine.git
+   ```
+2. Install the required Python libraries.
+3. Add your API keys (GROQ, ELEVENLABS, GEMINI) to the system as environment variables.
+4. Run the `backend/main.py` or `backend/sunum.py` file to start the core system.
+5. *(Optional)* Open the Unreal Engine project and make sure the OSC port is listening (Default Port: 9000).
+
+---
+
+# 🇹🇷 Türkçe Açıklama
+
 Bu proje, gerçek zamanlı nefret söylemi tespiti yapabilen, duygu analizi ile kullanıcının ruh haline göre tonunu değiştirebilen gelişmiş bir yapay zeka sesli asistan (Paşa) altyapısını ve arayüzünü içerir. 
 
-## 🌟 Özellikler (Features)
+## 🌟 Özellikler
 
 - **Nefret Söylemi Tespiti**: Eğitilmiş Türkçe BERT modeli (`dbmdz/bert-base-turkish-cased`) kullanarak zararlı ve saldırgan dili anında tespit eder.
 - **Dinamik Duygu ve Risk Analizi**: Kullanıcının duygusal durumunu analiz ederek "eğlenceli bir dost" veya "koruyucu bir mentor" rollerine bürünebilir.
@@ -20,9 +57,20 @@ Projenin en can alıcı noktalarından biri, Python arka planında işlenen karm
 - **Canlı Ses ve Dudak Senkronizasyonu (Lip-Sync):** Sentezlenen yüksek kaliteli konuşma sesi, Unreal Engine içindeki avatarın dudak hareketleriyle eşzamanlı çalışacak şekilde tasarlanmıştır. Bu sayede karşılıklı gerçek bir diyalog hissi yaratılır.
 - **İnteraktif Deneyim:** Kullanıcının nefret söylemi kullanması veya riskli kelimeler sarf etmesi durumunda, avatarın rengi, ışıklandırması ve tavrı dramatik bir şekilde tepki verir.
 
-## 📸 Ekran Görüntüleri (Screenshots)
+## 🚀 Kurulum (TR)
 
-Projeden ve arayüzden bazı görseller:
+1. Projeyi bilgisayarınıza klonlayın:
+   ```bash
+   git clone https://github.com/Sabioxy/Hate-Speech-Detection-withUnrealEngine.git
+   ```
+2. Gerekli kütüphaneleri yükleyin.
+3. API anahtarlarınızı (GROQ, ELEVENLABS, GEMINI) çevresel değişkenler (environment variables) olarak sisteme tanıtın.
+4. Çekirdek sistemi başlatmak için `backend/main.py` veya `backend/sunum.py` dosyasını çalıştırın.
+5. *(Opsiyonel)* Unreal Engine projesini açarak OSC portunun dinlendiğinden emin olun (Varsayılan Port: 9000).
+
+---
+
+## 📸 Ekran Görüntüleri / Screenshots
 
 <p align="center">
   <img src="photos/Ekran%20görüntüsü%202026-05-24%20114104.png" width="45%" />
@@ -35,7 +83,7 @@ Projeden ve arayüzden bazı görseller:
 </p>
 
 <details>
-<summary><strong>Daha Fazla Görsel Göster</strong></summary>
+<summary><strong>Daha Fazla Görsel Göster / Show More Images</strong></summary>
 <br>
 
 <p align="center">
@@ -56,19 +104,8 @@ Projeden ve arayüzden bazı görseller:
 
 </details>
 
-## 🚀 Kurulum (Setup)
-
-1. Projeyi bilgisayarınıza klonlayın:
-   ```bash
-   git clone https://github.com/Sabioxy/Hate-Speech-Detection-withUnrealEngine.git
-   ```
-2. Gerekli kütüphaneleri yükleyin.
-3. API anahtarlarınızı (GROQ, ELEVENLABS, GEMINI) çevresel değişkenler (environment variables) olarak sisteme tanıtın.
-4. Çekirdek sistemi başlatmak için `backend/main.py` veya `backend/sunum.py` dosyasını çalıştırın.
-5. (Opsiyonel) Unreal Engine projesini açarak OSC portunun dinlendiğinden emin olun (Varsayılan Port: 9000).
-
-## 🛠 Kullanılan Teknolojiler
-- **Yapay Zeka:** Python, PyTorch, Transformers (HuggingFace)
-- **Modeller:** Faster Whisper, ElevenLabs, Groq / Gemini, Bert
-- **Oyun Motoru & İletişim:** Unreal Engine 5 (OSC Protocol), PythonOSC
-- **Arayüz:** Electron, React, CustomTkinter
+## 🛠 Technologies / Kullanılan Teknolojiler
+- **AI:** Python, PyTorch, Transformers (HuggingFace)
+- **Models:** Faster Whisper, ElevenLabs, Groq / Gemini, Bert
+- **Engine & Communication:** Unreal Engine 5 (OSC Protocol), PythonOSC
+- **UI:** Electron, React, CustomTkinter
